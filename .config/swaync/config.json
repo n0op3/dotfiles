@@ -1,6 +1,8 @@
 {
     "$schema": "/etc/xdg/swaync/configSchema.json",
-    "positionX": "middle",
+    "layer": "overlay",
+    "control-center-layer": "overlay",
+    "positionX": "right",
     "positionY": "top",
     "cssPriority": "user",
     "control-center-width": 380,
