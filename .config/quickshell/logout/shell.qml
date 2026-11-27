@@ -105,7 +105,7 @@ ShellRoot {
                                 width: 200
                                 height: 200
                                 radius: 18
-                                color: active ? Qt.rgba(accent.r, accent.g, accent.b, 0.15) : root.cTile
+                                color: Qt.rgba(accent.r, accent.g, accent.b, active ? 0.25 : 0)
                                 border.width: 2
                                 border.color: active ? accent : root.cBorder
                                 scale: active ? 1.06 : 1.0
