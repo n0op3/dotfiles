@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell.Hyprland
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -7,11 +8,17 @@ import Quickshell.Widgets
 
 ShellRoot {
     id: root
-    property bool open: true
+    property bool open: false
+
+    GlobalShortcut {
+        appid: "quickshell"
+        name: "launcher"
+        onPressed: win.visible = !win.visible
+    }
 
     IpcHandler {
         target: "launcher"
-        function toggle(): void { root.open = !root.open }
+        function toggle(): void { win.visible = !win.visible }
     }
 
     PanelWindow {
@@ -19,7 +26,7 @@ ShellRoot {
         visible: root.open
         color: "transparent"
         implicitWidth: 500
-        implicitHeight: 400
+        implicitHeight: 410
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
@@ -39,9 +46,9 @@ ShellRoot {
         Rectangle {
             anchors.fill: parent
             radius: 12
-            color: "#1e1e2e"
-            border.color: "#89b4fa"
-            border.width: 1
+            color: "#161618"
+            border.color: Pywal.color1
+            border.width: 2
 
             ColumnLayout {
                 anchors.fill: parent
@@ -52,6 +59,7 @@ ShellRoot {
                     id: search
                     Layout.fillWidth: true
                     color: "#cdd6f4"
+                    font.family: "JttBrainsMono NerdFont Bold"
                     font.pixelSize: 18
                     onTextChanged: list.currentIndex = 0
                     Keys.onEscapePressed: root.open = false
@@ -88,7 +96,7 @@ ShellRoot {
                             spacing: 10
 
                             IconImage {
-                                implicitSize: 24
+                                implicitSize: 32
                                 source: Quickshell.iconPath(item.modelData.icon)
                             }
                             Text {
@@ -110,4 +118,3 @@ ShellRoot {
         }
     }
 }
-
