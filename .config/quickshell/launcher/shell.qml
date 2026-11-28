@@ -8,7 +8,6 @@ import Quickshell.Widgets
 
 ShellRoot {
     id: root
-    property bool open: false
 
     GlobalShortcut {
         appid: "quickshell"
@@ -23,7 +22,7 @@ ShellRoot {
 
     PanelWindow {
         id: win
-        visible: root.open
+        visible: false
         color: "transparent"
         implicitWidth: 500
         implicitHeight: 410
@@ -39,7 +38,7 @@ ShellRoot {
         function launch() {
             if (list.currentItem) {
                 list.currentItem.modelData.execute()
-                root.open = false
+                win.visible = false
             }
         }
 
@@ -62,7 +61,7 @@ ShellRoot {
                     font.family: "JttBrainsMono NerdFont Bold"
                     font.pixelSize: 18
                     onTextChanged: list.currentIndex = 0
-                    Keys.onEscapePressed: root.open = false
+                    Keys.onEscapePressed: win.visible = false
                     Keys.onDownPressed: list.incrementCurrentIndex()
                     Keys.onUpPressed: list.decrementCurrentIndex()
                     Keys.onReturnPressed: win.launch()
