@@ -58,7 +58,8 @@ ShellRoot {
                     id: search
                     Layout.fillWidth: true
                     color: "#cdd6f4"
-                    font.family: "JttBrainsMono NerdFont Bold"
+                    font.family: "JetBrains Mono"
+                    font.bold: true
                     font.pixelSize: 18
                     onTextChanged: list.currentIndex = 0
                     Keys.onEscapePressed: win.visible = false
@@ -102,6 +103,8 @@ ShellRoot {
                                 Layout.fillWidth: true
                                 text: item.modelData.name
                                 color: "#cdd6f4"
+                                font.family: "JetBrains Mono"
+                                font.bold: true
                                 font.pixelSize: 14
                                 elide: Text.ElideRight
                             }
