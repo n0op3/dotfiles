@@ -15,6 +15,7 @@ alias cava='~/.scripts/cava_pywal.sh'
 alias d='wget'
 alias oc='opencode'
 alias tx='tmux'
+alias ninja='samu'
 
 # Cargo
 alias cr='cargo run'
