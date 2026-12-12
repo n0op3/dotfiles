@@ -16,6 +16,7 @@ alias d='wget'
 alias oc='opencode'
 alias tx='tmux'
 alias ninja='samu'
+alias c='clear'
 
 # Cargo
 alias cr='cargo run'
