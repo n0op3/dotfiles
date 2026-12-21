@@ -1,5 +1,4 @@
 [plugin]
-# append_previewers = [{ name = "*", run = "hexyl" }]
 
 [opener]
 app_image = [
@@ -9,8 +8,12 @@ java = [
     { run = 'java -jar "$@"', desc = "Run with Java", orphan = true, for = "unix" },
 ]
 
-[open]
-prepend_rules = [
-    # { name = "*.AppImage", use = ["app_image"] },
-    # { name = "*.jar", use = ["java"] },
-]
+[[plugin.prepend_fetchers]]
+url   = "*"
+run   = "git"
+group = "git"
+
+[[plugin.prepend_fetchers]]
+url   = "*/"
+run   = "git"
+group = "git"

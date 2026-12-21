@@ -35,3 +35,8 @@ require("yamb"):setup {
     path = (ya.target_family() == "windows" and os.getenv("APPDATA") .. "\\yazi\\config\\bookmark") or
         (os.getenv("HOME") .. "/.config/yazi/bookmark"),
 }
+
+require("git"):setup {
+    -- Order of status signs showing in the linemode
+    order = 1500,
+}
