@@ -1,0 +1,10 @@
+[aliases]
+fetchall = ["git", "fetch", "--all-remotes"]
+pushall = ["util", "exec", "--", "bash", "-c", """for r in $(jj git remote list | awk '{print $1}'); do jj git push --remote "$r" "$@"; done""", ""]
+
+[ui]
+default-command = ["log", "--limit", "8"]
+
+[user]
+email = "n0op3@proton.me"
+name = "n0op3"
