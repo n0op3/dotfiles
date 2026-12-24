@@ -9,10 +9,10 @@ ShellRoot {
     property int current: 0
 
     readonly property var actions: [
-        { label: "Suspend",    icon: "system-suspend-symbolic",   code: Qt.Key_U, cmd: ["systemctl", "suspend"]   },
-        { label: "Hibernate",  icon: "system-hibernate-symbolic", code: Qt.Key_H, cmd: ["systemctl", "hibernate"] },
-        { label: "Reboot",     icon: "system-reboot-symbolic",    code: Qt.Key_R, cmd: ["systemctl", "reboot"]    },
-        { label: "Shutdown",   icon: "system-shutdown-symbolic",  code: Qt.Key_S, cmd: ["systemctl", "poweroff"]  }
+        { label: "Suspend",    icon: "system-suspend-symbolic",   code: Qt.Key_U, cmd: ["loginctl", "suspend"]   },
+        { label: "Hibernate",  icon: "system-hibernate-symbolic", code: Qt.Key_H, cmd: ["loginctl", "hibernate"] },
+        { label: "Reboot",     icon: "system-reboot-symbolic",    code: Qt.Key_R, cmd: ["loginctl", "reboot"]    },
+        { label: "Shutdown",   icon: "system-shutdown-symbolic",  code: Qt.Key_S, cmd: ["loginctl", "poweroff"]  }
     ]
 
     function run(i) {

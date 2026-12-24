@@ -23,12 +23,11 @@ elif [[ "$STATE" == set_config* ]]; then
     switch_config.sh $CONFIG > /dev/null 2>&1
     cd
 
-    PROCESS="$(ps -eo comm,args | grep $APP | head -n 1)"
+    PROCESS="$(ps -eo comm | grep $APP)"
 
     if [[ "$PROCESS" == *" $APP"* ]]; then
-        TO_KILL=${PROCESS%% *}
-        killall $TO_KILL
-        coproc ( ${PROCESS#* } > /dev/null 2>&1)
+        killall $PROCESS
+        coproc ( $PROCESS > /dev/null 2>&1)
     fi
 
     exit
