@@ -1,9 +1,7 @@
 source ~/.config/zsh/common
 
 # --- Env ---
-if [ ! -z TMUX_SOCKET_NAME ]; then
-    export TMUX_SOCKET_NAME="tmux-$RANDOM"
-fi
+[[ -z $TMUX_SOCKET_NAME ]] && export TMUX_SOCKET_NAME="tmux-$RANDOM"
 
 export EDITOR=${SSH_CONNECTION:+vim}
     : ${EDITOR:=nvim}
@@ -26,8 +24,9 @@ zstyle ':completion:*' matcher-list \
 autoload -Uz compinit
 _zd=${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump
 [[ -d ${_zd:h} ]] || mkdir -p ${_zd:h}
-if [[ -n $_zd(#qN.mh-24) ]]; then compinit -C -d $_zd; else compinit -d $_zd; fi
-unset _zd
+_fresh=($_zd(N.mh-24))
+if (( $#_fresh )); then compinit -C -d $_zd; else compinit -d $_zd; fi
+unset _zd _fresh
 
 # --- Cached tool init ---
 _cache_init() {
