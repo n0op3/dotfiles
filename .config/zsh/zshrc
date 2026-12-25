@@ -5,7 +5,6 @@ source ~/.config/zsh/common
 
 export EDITOR=${SSH_CONNECTION:+vim}
     : ${EDITOR:=nvim}
-export TERM=xterm-kitty
 export VISUAL=$EDITOR
 export MANPAGER='nvim +Man!'
 export FZF_DEFAULT_OPTS="--cycle"
