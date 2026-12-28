@@ -8,11 +8,17 @@ ShellRoot {
 
     property int current: 0
 
+    function power(verb) {
+        return ["sh", "-c",
+        'if [ -d /run/systemd/system ]; then exec systemctl "$1"; else exec loginctl "$1"; fi',
+        "sh", verb]
+    }
+
     readonly property var actions: [
-        { label: "Suspend",    icon: "system-suspend-symbolic",   code: Qt.Key_U, cmd: ["loginctl", "suspend"]   },
-        { label: "Hibernate",  icon: "system-hibernate-symbolic", code: Qt.Key_H, cmd: ["loginctl", "hibernate"] },
-        { label: "Reboot",     icon: "system-reboot-symbolic",    code: Qt.Key_R, cmd: ["loginctl", "reboot"]    },
-        { label: "Shutdown",   icon: "system-shutdown-symbolic",  code: Qt.Key_S, cmd: ["loginctl", "poweroff"]  }
+        { label: "Suspend",   icon: "system-suspend-symbolic",   code: Qt.Key_U, cmd: power("suspend")   },
+        { label: "Hibernate", icon: "system-hibernate-symbolic", code: Qt.Key_H, cmd: power("hibernate") },
+        { label: "Reboot",    icon: "system-reboot-symbolic",    code: Qt.Key_R, cmd: power("reboot")    },
+        { label: "Shutdown",  icon: "system-shutdown-symbolic",  code: Qt.Key_S, cmd: power("poweroff")  }
     ]
 
     function run(i) {
