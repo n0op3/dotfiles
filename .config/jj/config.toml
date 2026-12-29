@@ -7,4 +7,4 @@ default-command = ["log", "--limit", "8"]
 
 [user]
 email = "n0op3@proton.me"
-name = "n0op3"
+name = "rem"
