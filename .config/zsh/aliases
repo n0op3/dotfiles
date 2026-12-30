@@ -19,6 +19,16 @@ alias tx='tmux'
 alias ninja='samu'
 alias c='clear'
 
+# Nix
+alias gens='nixos-rebuild list-generations'
+alias nsp='nom-shell -p --command zsh'
+alias r='command r'
+alias npl='nix profile list'
+alias dv='nom develop -c $SHELL'
+alias dvi='nom develop --impure -c $SHELL'
+alias rm='trash'
+alias del='\rm'
+
 # Cargo
 alias cr='cargo run'
 alias cb='cargo build'
