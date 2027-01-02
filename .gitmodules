@@ -12,10 +12,10 @@
 	url = https://github.com/catppuccin/tmux
 [submodule ".config/nvim"]
 	path = .config/nvim
-	url = https://github.com/n0op3/nvim
+	url = https://github.com/typedRem/nvim
 [submodule ".config/waybar/modules/cava"]
 	path = .config/waybar/modules/cava
 	url = https://github.com/ray-pH/polybar-cava
 [submodule ".config/hypr"]
 	path = .config/hypr
-	url = https://github.com/n0op3/hypr
+	url = https://github.com/typedRem/hypr
